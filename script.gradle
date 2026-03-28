@@ -1,0 +1,34 @@
+tasks.register('task1') {
+    doLast {
+        println "task1"
+    }
+}
+tasks.register('task2') {
+    doLast {
+        println "task2"
+    }
+}
+tasks.register('task3') {
+    doFirst {
+        println "task3"
+    }
+}
+tasks.register('task4') {
+    doFirst {
+        println "task4"
+    }
+}
+
+/* first task3 will be executed and then task2 even if only task2 is called */
+task2.dependsOn task3
+task3.dependsOn task4
+/* after task4 comes task1 */
+task4.finalizedBy task1
+
+gradle.taskGraph.whenReady {
+    TaskExecutionGraph graph ->
+        println "Graph: "
+        graph.allTasks.each(it ->
+                println "${it.name}"
+        )
+}

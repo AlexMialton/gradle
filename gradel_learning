@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+wrapper {
+    gradleVersion("9.0.0")
+}
+
+/* create our own task */
+/* to find this task: tasks.findByName("hello) */
+/* tasks.register('hello') */
+tasks.register('hello') {
+    description = "Hello world"
+    group = "java"
+
+    println "configuration.phase"
+/* in multimodal projects there is rootProject and others, but in our case it will be the seme object */
+    println "Gradle: ${gradle.hashCode()}, project: ${project.hashCode()}, rootProject: ${rootProject.hashCode()}"
+    println "description: ${description}, group: ${group}, actions ${actions.size()}"
+
+    /* create actions */
+    /* doFirst2
+       doFirst1
+       dolast1
+       dolast2
+       Because doLast is added to the end of the queue, whereas doFirst is added stack-wise (to the beginning) */
+
+    doLast {
+        println "dolast1"
+    }
+    doLast {
+        println "dolast2"
+    }
+    doFirst {
+        println "doFirst1"
+    }
+    doFirst {
+        println "doFirst2"
+    }
+}

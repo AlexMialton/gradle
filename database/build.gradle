@@ -1,0 +1,23 @@
+plugins {
+    id 'java-library' // not java, to include the transitive dependency of database (utils)
+                      // so that when connecting database-module to service-module transitive dependencies
+                      // of database-module go to the service-module
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    api project(":common:utils") //api, not implementation for id 'java-library'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}

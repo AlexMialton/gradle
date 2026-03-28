@@ -1,3 +1,5 @@
+import java.time.LocalDate
+
 plugins {
     id 'java'
 }
@@ -5,11 +7,37 @@ plugins {
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
+ext {
+    javaVersion = 21
+    currentDate = LocalDate.now()
+}
+
+println ext.javaVersion
+println ext.currentDate
+
+apply from: 'script.gradle'
+apply plugin: CustomPlugin
+
 repositories {
     mavenCentral()
 }
 
+//allprojects {
+//    repositories {
+//        mavenCentral()
+//   }
+//}
+
+//subprojects {
+//   mavenCentral()
+//}
+
 dependencies {
+    // implementation group: 'org.springframework', name: 'spring-webmvc', version: '6.0.10'
+    implementation ('org.springframework:spring-webmvc:6.0.10') {
+        //transitive(false)                                         // to exclude all transitive dependencies of this dependency
+        exclude(group: 'org.springframework', module: 'spring-aop') // to exclude some particular transitive dependency
+    }
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -18,3 +46,16 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+wrapper {
+    gradleVersion("9.0.0")
+}
+
+class CustomPlugin implements Plugin<Project>{
+
+    @Override
+    void apply(Project target){
+        println "CustomPlugin"
+    }
+}
+
+
