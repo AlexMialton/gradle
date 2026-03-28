@@ -1,0 +1,137 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.register('CLEAN') {
+    group = "homework"
+    doLast {
+        println "clean"
+    }
+}
+tasks.register('BUILD') {
+    group = "homework"
+    doLast {
+        println "build"
+    }
+}
+tasks.register('CHECK') {
+    group = "homework"
+    doFirst {
+        println "check"
+    }
+}
+tasks.register('TEST') {
+    group = "homework"
+    doFirst {
+        println "test"
+    }
+}
+tasks.register('ASSEMBLE') {
+    group = "homework"
+    doFirst {
+        println "assemble"
+    }
+}
+tasks.register('TESTCLASSES') {
+    group = "homework"
+    doFirst {
+        println "testClasses"
+    }
+}
+tasks.register('UPLOADARCHIVES') {
+    group = "homework"
+    doFirst {
+        println "uploadArchives"
+    }
+}
+tasks.register('JAR') {
+    group = "homework"
+    doFirst {
+        println "jar"
+    }
+}
+tasks.register('PROCESSTESTRESOURCES') {
+    group = "homework"
+    doFirst {
+        println "processTestResources"
+    }
+}
+tasks.register('COMPILETESTJAVA') {
+    group = "homework"
+    doFirst {
+        println "compileTestResources"
+    }
+}
+tasks.register('JAVADOC') {
+    group = "homework"
+    doFirst {
+        println "javaDoc"
+    }
+}
+tasks.register('CLASSES') {
+    group = "homework"
+    doFirst {
+        println "classes"
+    }
+}
+tasks.register('COMPILEJAVA') {
+    group = "homework"
+    doFirst {
+        println "compileJava"
+    }
+}
+tasks.register('PROCESSRESOURCES') {
+    group = "homework"
+    doFirst {
+        println "processResources"
+    }
+}
+
+BUILD.dependsOn(ASSEMBLE)
+BUILD.dependsOn(CHECK)
+
+CHECK.dependsOn(TEST)
+
+TEST.dependsOn(TESTCLASSES)
+TEST.dependsOn(CLASSES)
+
+ASSEMBLE.dependsOn(JAR)
+
+UPLOADARCHIVES.dependsOn(JAR)
+
+TESTCLASSES.dependsOn(COMPILETESTJAVA)
+TESTCLASSES.dependsOn(PROCESSTESTRESOURCES)
+
+JAR.dependsOn(CLASSES)
+
+COMPILETESTJAVA.dependsOn(CLASSES)
+
+JAVADOC.dependsOn(CLASSES)
+
+CLASSES.dependsOn(COMPILEJAVA)
+CLASSES.dependsOn(PROCESSRESOURCES)
+
+gradle.taskGraph.whenReady {
+    TaskExecutionGraph graph ->
+        println "Graph: "
+        graph.allTasks.each(i ->
+                println "${i.name}"
+        )
+}
